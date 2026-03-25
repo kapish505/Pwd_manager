@@ -30,8 +30,16 @@ function App() {
     if (chainId.toLowerCase() == targetNetworkId) {
       return true;
     } else {
-        alert("PLEASE CHANGE YOUR METAMASK NETWORK TO SEPOLIA TESTNET!");
-        return false;
+        try {
+            await eth.request({
+                method: 'wallet_switchEthereumChain',
+                params: [{ chainId: targetNetworkId }],
+            });
+            return true;
+        } catch (e) {
+            alert("PLEASE CHANGE YOUR METAMASK NETWORK TO SEPOLIA TESTNET!");
+            return false;
+        }
     }
       } catch (error) {
     console.error("switch failed", error);
